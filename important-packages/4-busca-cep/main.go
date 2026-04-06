@@ -3,7 +3,10 @@ package main
 import (
 	"encoding/json"
 	"io"
+	"log"
 	"net/http"
+
+	"github.com/gorilla/mux"
 )
 
 type ViaCEP struct {
@@ -24,12 +27,14 @@ type ViaCEP struct {
 
 func main() {
 	
-	http.HandleFunc("/", BuscaCepHandler)
-	http.ListenAndServe(":8080", nil)
+	r := mux.NewRouter()
+	
+	r.HandleFunc("/{cep}", BuscaCepHandler).Methods(http.MethodGet)
+	log.Fatal(http.ListenAndServe(":8080", r))
 }
 
 func BuscaCepHandler(w http.ResponseWriter, r *http.Request) {
-	cep := r.URL.Query().Get("cep")
+	cep := mux.Vars(r)["cep"]
 	if cep == "" {
 		w.WriteHeader(http.StatusBadRequest)
 		w.Write([]byte(`"message": "CEP FALTANDO"`))
