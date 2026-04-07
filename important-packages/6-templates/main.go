@@ -21,4 +21,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	
+	//Também é possível fazer da seguinte forma. um pouco mais concisa 
+	t := template.Must(template.New("CursoTemplate").Parse("Curso: {{.Nome}} - Duração: {{.Duracao}} horas"))
+	err = t.Execute(os.Stdout, curso)
+	if err != nil {
+		panic(err)
+	}
 }
